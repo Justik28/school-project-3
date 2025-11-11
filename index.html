@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pinkfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #160c13;
+            --primary-2: #1e0f1a;
+            --accent: #ff5ea3;
+            --accent-2: #ff8ac0;
+            --glow: rgba(255, 94, 163, 0.45);
+            --text: #ffeef7;
+            --text-muted: #f3cfe0;
+            --border: rgba(255, 255, 255, 0.12);
+            --card: rgba(255, 255, 255, 0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+
+        body {
+            font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background:
+                radial-gradient(1200px 600px at 15% 20%, rgba(255, 138, 192, 0.15), transparent 60%),
+                radial-gradient(1200px 600px at 85% 80%, rgba(255, 94, 163, 0.12), transparent 60%),
+                linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 50%, #120910 100%);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            position: fixed;
+            inset: 0 0 auto 0;
+            background: rgba(22, 12, 19, 0.85);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 0.5px;
+        }
+        .logo span {
+            color: var(--accent);
+            text-shadow: 0 0 20px var(--glow);
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+        .nav-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--glow);
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 86vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 64px;
+        }
+        .orb, .orb-2 {
+            position: absolute;
+            width: 580px;
+            height: 580px;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.35;
+            z-index: 0;
+        }
+        .orb { background: radial-gradient(circle at 30% 30%, var(--accent), transparent 60%); top: -120px; left: -120px; animation: float 8s ease-in-out infinite; }
+        .orb-2 { background: radial-gradient(circle at 70% 70%, var(--accent-2), transparent 60%); bottom: -120px; right: -120px; animation: float 10s ease-in-out infinite reverse; }
+        @keyframes float { 0%, 100% { transform: translate(0,0);} 50% { transform: translate(8px, -12px);} }
+
+        .front-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            padding: 60px 20px;
+        }
+        .container-mid {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            animation: fadeIn 0.8s ease-out both;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+
+        .headline {
+            font-size: clamp(2.2rem, 6vw, 3.6rem);
+            font-weight: 700;
+            line-height: 1.15;
+        }
+        .headline strong {
+            color: var(--accent);
+            text-shadow: 0 0 18px var(--glow);
+        }
+        .subline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin: 6px 0 18px;
+            max-width: 680px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            border: 1px solid var(--accent);
+            background: linear-gradient(180deg, var(--accent), var(--accent-2));
+            color: #190b14;
+            box-shadow: 0 8px 30px var(--glow);
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px var(--glow); }
+        .btn.secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* SECTIONS */
+        .section {
+            max-width: 1100px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+        }
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            text-align: center;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 20px 40px rgba(255, 94, 163, 0.12); }
+        .card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .card .inner { padding: 16px; }
+        .card h3 { color: var(--text); margin-bottom: 8px; font-size: 1.1rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .social-links {
+            margin-top: 18px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .social-links a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+        .social-links a:hover { color: var(--accent); border-color: var(--accent); box-shadow: 0 6px 20px var(--glow); }
+
+        @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .nav-menu { gap: 14px; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><span>Pink</span>folio</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="orb"></div>
+        <div class="orb-2"></div>
+        <div class="front-content">
+            <div class="container-mid">
+                <h1 class="headline">Build beautiful things with a <strong>pink-forward</strong> aesthetic.</h1>
+                <p class="subline">A clean, fast, multi‑page template with animations, new fonts, updated imagery, and working navigation. Zero frameworks. Zero broken links.</p>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+                    <a href="contact.html" class="btn">Work with me</a>
+                    <a href="about.html" class="btn secondary">Learn more</a>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Recent Work</h2>
+                <div class="grid">
+                    <a class="card" href="about.html">
+                        <img src="https://images.unsplash.com/photo-1512428232625-9f557a9e9bf5?q=80&w=1200&auto=format&fit=crop" alt="Project 1">
+                        <div class="inner">
+                            <h3>Landing Page Concept</h3>
+                            <p>Elegant gradient layers, crisp typography, and subtle motion.</p>
+                        </div>
+                    </a>
+                    <a class="card" href="about.html">
+                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="Project 2">
+                        <div class="inner">
+                            <h3>Portfolio System</h3>
+                            <p>Responsive grid, image optimization, and accessibility baked in.</p>
+                        </div>
+                    </a>
+                    <a class="card" href="contact.html">
+                        <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1200&auto=format&fit=crop" alt="Project 3">
+                        <div class="inner">
+                            <h3>Contact Experience</h3>
+                            <p>Form validation, spam-safe options, and clean user feedback.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>© 2025 Pinkfolio</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/sadyyiko-star" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://x.com/SadyYiko" target="_blank" rel="noopener">Twitter/X</a>
+                    <a href="mailto:your.email@example.com">Email</a>
+                </div>
+            </div>
+        </div>
+    </header>
+</body>
+</html>

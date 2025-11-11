@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact • Pinkfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #160c13;
+            --primary-2: #1e0f1a;
+            --accent: #ff5ea3;
+            --accent-2: #ff8ac0;
+            --glow: rgba(255, 94, 163, 0.45);
+            --text: #ffeef7;
+            --text-muted: #f3cfe0;
+            --border: rgba(255, 255, 255, 0.12);
+            --card: rgba(255, 255, 255, 0.06);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background:
+                radial-gradient(1200px 600px at 15% 20%, rgba(255, 138, 192, 0.15), transparent 60%),
+                radial-gradient(1200px 600px at 85% 80%, rgba(255, 94, 163, 0.12), transparent 60%),
+                linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 50%, #120910 100%);
+            color: var(--text);
+        }
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(22, 12, 19, 0.85);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .logo { font-weight: 700; color: var(--text); }
+        .logo span { color: var(--accent); text-shadow: 0 0 18px var(--glow); }
+        .nav-menu { display: flex; list-style: none; gap: 24px; }
+        .nav-menu a { color: var(--text-muted); text-decoration: none; }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--accent); }
+        .container { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
+        .page-title { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--accent); margin: 24px 0; text-align: center; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+        }
+        label { display: block; margin-bottom: 8px; color: var(--text); font-weight: 600; }
+        input, textarea {
+            width: 100%;
+            color: var(--text);
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 6px rgba(255,94,163,0.12); }
+        textarea { min-height: 140px; resize: vertical; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .row + .row, .row + .field, .field + .field { margin-top: 14px; }
+        .btn {
+            display: inline-block; margin-top: 14px;
+            padding: 12px 22px; border-radius: 999px; border: 1px solid var(--accent);
+            background: linear-gradient(180deg, var(--accent), var(--accent-2)); color: #190b14;
+            font-weight: 600; text-decoration: none; cursor: pointer;
+            box-shadow: 0 8px 30px var(--glow); transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px var(--glow); }
+        .help { color: var(--text-muted); font-size: 0.95rem; margin-top: 8px; }
+        .status {
+            margin-top: 14px; padding: 12px 14px; border-radius: 10px; display: none;
+            border: 1px solid var(--border);
+        }
+        .status.ok { display: block; border-color: #2ecc71; color: #2ecc71; background: rgba(46, 204, 113, 0.12); }
+        .status.err { display: block; border-color: #ff7979; color: #ff7979; background: rgba(255, 121, 121, 0.12); }
+        .footer { text-align: center; margin-top: 40px; color: var(--text-muted); }
+        .social { margin-top: 12px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .social a { color: var(--text); text-decoration: none; border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; }
+        .social a:hover { color: var(--accent); border-color: var(--accent); }
+        @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><span>Pink</span>folio</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a class="active" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="container">
+        <h1 class="page-title">Contact</h1>
+        <form id="contactForm" class="card" method="POST" action="https://formspree.io/f/your-form-id">
+            <div class="row">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your name" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" type="text" placeholder="How can I help?" required>
+            </div>
+            <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <button class="btn" type="submit">Send message</button>
+            <div id="status" class="status" role="status" aria-live="polite"></div>
+            <p class="help">Tip: Replace the form action with your Formspree endpoint (or ask me to wire Netlify Forms).</p>
+        </form>
+        <div class="footer">
+            <p>© 2025 Pinkfolio</p>
+            <div class="social">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/sadyyiko-star" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://x.com/SadyYiko" target="_blank" rel="noopener">Twitter/X</a>
+                <a href="mailto:your.email@example.com">Email</a>
+            </div>
+        </div>
+    </main>
+    <script>
+        (function () {
+            const form = document.getElementById('contactForm');
+            const status = document.getElementById('status');
+            function showStatus(ok, msg) {
+                status.className = 'status ' + (ok ? 'ok' : 'err');
+                status.textContent = msg;
+            }
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const data = new FormData(form);
+                const payload = new URLSearchParams(data);
+                try {
+                    const res = await fetch(form.action, {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' },
+                        body: payload
+                    });
+                    if (res.ok) {
+                        form.reset();
+                        showStatus(true, 'Thanks! Your message has been sent.');
+                    } else {
+                        showStatus(false, 'Hmm, something went wrong. Please try again.');
+                    }
+                } catch (err) {
+                    showStatus(false, 'Network error. Please check your connection.');
+                }
+            });
+        }());
+    </script>
+</body>
+</html>
+
